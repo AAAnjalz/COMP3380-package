@@ -391,10 +391,40 @@ public class CsvImporter {
     }
 
 
+    public static void importRoutePatterns(Connection connection, Path csvFile)
+            throws IOException, SQLException {
+
+        importPatternRows(connection, csvFile, "Route_Pattern",
+                "pattern_id, route_number, route_destination",
+                (statement, record) -> {
+                    statement.setInt(1, Integer.parseInt(record.get("pattern_id")));
+                    statement.setString(2, record.get("route_number"));
+                    statement.setString(3, record.get("route_destination"));
+                });
+    }
+
     public static void importRouteStops(Connection connection, Path csvFile)
             throws IOException, SQLException {
 
-        String checkSql = "SELECT COUNT_BIG(*) FROM pulokhma.Route_Stop";
+        importPatternRows(connection, csvFile, "Route_Stop",
+                "pattern_id, sequence_number, stop_number",
+                (statement, record) -> {
+                    statement.setInt(1, Integer.parseInt(record.get("pattern_id")));
+                    statement.setInt(2, Integer.parseInt(record.get("sequence_number")));
+                    statement.setInt(3, Integer.parseInt(record.get("stop_number")));
+                });
+    }
+
+    @FunctionalInterface
+    private interface PatternRowBinder {
+        void bind(PreparedStatement statement, CSVRecord record) throws SQLException;
+    }
+
+    private static void importPatternRows(Connection connection, Path csvFile,
+            String table, String columns, PatternRowBinder binder)
+            throws IOException, SQLException {
+
+        String checkSql = "SELECT COUNT_BIG(*) FROM pulokhma." + table;
 
         try (PreparedStatement check = connection.prepareStatement(checkSql);
             ResultSet result = check.executeQuery()) {
@@ -403,14 +433,11 @@ public class CsvImporter {
 
             if (result.getLong(1) > 0) {
                 throw new IllegalStateException(
-                        "Route_Stop table is not empty. Import cancelled.");
+                        table + " table is not empty. Import cancelled.");
             }
         }
 
-        String sql =
-                "INSERT INTO pulokhma.Route_Stop "
-                + "(route_number, route_destination, sequence_number, stop_number) "
-                + "VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO pulokhma." + table + " (" + columns + ") VALUES (?, ?, ?)";
 
         CSVFormat format = CSVFormat.DEFAULT.builder()
                 .setHeader()
@@ -427,25 +454,13 @@ public class CsvImporter {
             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             if (!parser.getHeaderMap().keySet().containsAll(
-                    java.util.Arrays.asList(
-                            "route_number",
-                            "route_destination",
-                            "sequence_number",
-                            "stop_number"))) {
-
-                throw new IllegalArgumentException(
-                        "Unexpected columns in route_stop.csv: "
-                        + parser.getHeaderMap().keySet());
+                    java.util.Arrays.asList(columns.split(", ")))) {
+                throw new IllegalArgumentException("Unexpected columns in " + csvFile
+                        + ": " + parser.getHeaderNames());
             }
 
             for (CSVRecord record : parser) {
-
-                statement.setString(1, record.get("route_number"));
-                statement.setString(2, record.get("route_destination"));
-                statement.setInt(3, Integer.parseInt(
-                        record.get("sequence_number")));
-                statement.setInt(4, Integer.parseInt(
-                        record.get("stop_number")));
+                binder.bind(statement, record);
 
                 statement.addBatch();
                 inserted++;
@@ -459,7 +474,7 @@ public class CsvImporter {
             connection.commit();
 
             System.out.println(
-                    "Route_Stop import completed. Rows inserted: " + inserted);
+                    table + " import completed. Rows inserted: " + inserted);
 
         } catch (IOException | SQLException | RuntimeException e) {
             connection.rollback();
@@ -515,7 +530,7 @@ public class CsvImporter {
         String sql =
                 "INSERT INTO pulokhma.Stop_Event "
                 + "(event_id, schedule_time, schedule_type, "
-                + "route_number, route_destination, sequence_number, "
+                + "route_number, route_destination, stop_number, "
                 + "[date], observation_time) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
@@ -543,7 +558,7 @@ public class CsvImporter {
                             "schedule_type",
                             "route_number",
                             "route_destination",
-                            "sequence_number",
+                            "stop_number",
                             "date",
                             "observation_time"))) {
 
@@ -583,7 +598,7 @@ public class CsvImporter {
                         5, record.get("route_destination"));
 
                 statement.setInt(
-                        6, Integer.parseInt(record.get("sequence_number")));
+                        6, Integer.parseInt(record.get("stop_number")));
 
                 statement.setDate(
                         7, Date.valueOf(record.get("date")));
