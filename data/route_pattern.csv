@@ -1,0 +1,295 @@
+pattern_id,route_number,route_destination
+1,22,Polo Park
+2,22,Polo Park
+3,22,Unicity
+4,220,Rouge & Assiniboine
+5,220,Rouge & Assiniboine
+6,220,St. Charles
+7,220,St. Charles
+8,223,Lumsden
+9,223,Lumsden
+10,223,Westdale
+11,223,Westdale
+12,224,Polo Park
+13,224,Polo Park
+14,224,RRC Polytech
+15,224,RRC Polytech
+16,224,Tecumseh Loop
+17,224,Tecumseh Loop
+18,28,Seel Station
+19,28,Seel Station
+20,28,Templeton Walmart
+21,28,Templeton Walmart
+22,31,Riverbend
+23,31,Riverbend
+24,31,The Forks
+25,31,The Forks
+26,330,Garden City Hub
+27,330,Garden City Hub
+28,330,Levis & Nairn
+29,330,Levis & Nairn
+30,330,Main & Murray
+31,330,McLeod & Louelda
+32,330,Templeton Walmart
+33,330,Templeton Walmart
+34,330,Templeton Walmart
+35,330,Templeton Walmart
+36,332,Garden City Hub
+37,332,Old Commonwealth
+38,332,Selkirk & McPhillips
+39,332,Waterford Green
+40,334,Garden City Hub
+41,334,Garden City Hub
+42,334,Waterford Green
+43,334,Waterford Green
+44,336,Dr Jose Rizal
+45,336,Fife Loop
+46,336,Fife Loop
+47,336,Garden City Hub
+48,336,Garden City Hub
+49,336,Old Commonweath
+50,336,Templeton Walmart
+51,336,Templeton Walmart
+52,336,Templeton Walmart
+53,336,Waterford Green
+54,37,Cathedral & Main
+55,37,Waterford Green
+56,38,Garden City Hub
+57,38,Garden City Hub
+58,38,Kildonan Place
+59,38,Kildonan Place
+60,39,Cathedral & Main
+61,39,Waterford Green
+62,43,Downtown
+63,43,Downtown
+64,43,Gateway
+65,43,Gateway
+66,43,RRC Polytech
+67,43,RRC Polytech
+68,440,Crossroads Station
+69,440,Lakeside Meadows
+70,442,Henderson & Northdale
+71,442,Kildonan Place Hub
+72,442,Kildonan Place Hub
+73,442,Kildonan Place Hub
+74,442,South Bound Henderson & Northdale
+75,442,Springfield Loop
+76,442,Springfield Loop
+77,442,Springfield Loop
+78,444,Kildonan Place Hub
+79,444,Kildonan Place Hub
+80,444,Summerlea
+81,444,Summerlea
+82,446,Kildonan Place
+83,446,Whellams Lane
+84,48,Crossroads Station
+85,48,Crossroads Station
+86,48,Redonda & Pandora
+87,48,Redonda & Pandora
+88,551,Paterson & Lagimodiere
+89,551,Watt & Leighton
+90,552,Avalon Loop
+91,552,Avalon Loop
+92,552,South St. Vital
+93,552,South St. Vital
+94,552,South St. Vital
+95,552,St. Vital Centre
+96,556,Plaza Dr
+97,556,Plaza Dr
+98,556,Sage Creek
+99,556,Sage Creek
+100,556,Sage Creek
+101,557,Fermor & St. Marys
+102,557,Sage Creek
+103,557,Sage Creek
+104,557,Sage Creek
+105,557,Sage Creek
+106,557,Windermere
+107,558,Avalon Loop
+108,558,Avalon Loop
+109,558,East Mint
+110,558,East Mint
+111,641,Beaumont Station
+112,641,Commerce Loop
+113,642,Henlow & Fultz
+114,642,Seel Station
+115,649,Fort Whyte Alive
+116,649,Seel Station
+117,650,Fort Whyte Alive
+118,650,Seel Station
+119,662,Markham Station via Richmond West
+120,662,University of Manitoba
+121,664,Outlet Mall
+122,664,Stafford & Pembina
+123,671,Prairie Pointe
+124,671,University of Manitoba
+125,672,Prairie Pointe
+126,672,University of Manitoba
+127,676,Bridgwater
+128,676,Bridgwater
+129,676,Bridgwater
+130,676,Bridgwater
+131,676,Creek Bend via Burland
+132,676,Creek Bend via Burland
+133,676,Creek Bend via Burland
+134,676,Creek Bend via Burland
+135,676,Dakota
+136,677,Beaumont Station
+137,677,Outlet Mall
+138,678,Arbour Meadow & Bridgeland
+139,678,Freedman Terminal
+140,678,Freedman Terminal
+141,678,Freedman Terminal
+142,678,South Pointe
+143,678,South Pointe
+144,679,Freedman Terminal
+145,679,Seel Station
+146,680,Polo Park Hub
+147,680,Seel Station
+148,690,Kenaston via Fort Garry Industrial Park
+149,690,Seel Station via Fort Garry Industrial Park
+150,691,Seel Station via Chevrier
+151,691,Whyte Ridge via Scurfield
+152,694,Fort Garry Industrial Park via
+153,694,Seel Station via Wildwood
+154,70,Polo Park
+155,70,Polo Park
+156,70,Unicity
+157,74,Polo Park
+158,74,Polo Park
+159,74,University of Manitoba
+160,74,University of Manitoba
+161,74,University of Manitoba
+162,74,University of Manitoba
+163,74,Waterford Green
+164,74,Waterford Green
+165,74,Waterford Green
+166,833,Tecumseh Loop
+167,833,Tyndall Park
+168,881,North Inkster Industrial
+169,881,RRC Polytech
+170,883,Grace Hospital
+171,883,Saskatchewan Loop
+172,884,Portage
+173,884,Waterford Green
+174,885,Cathcart & Grant
+175,885,Dale & Windmill
+176,885,Dale & Windmill
+177,885,Ronald & Portage
+178,885,Unicity
+179,885,Unicity
+180,886,South Transcona
+181,886,Stadacona
+182,887,St. Boniface Industrial Park
+183,887,Stadacona
+184,888,Norwood
+185,888,Whittier Park
+186,889,Tecumseh Loop
+187,889,University of Manitoba
+188,895,Jubilee Station
+189,895,Riverview
+190,91,Baylor & Killarney
+191,91,St. Norbert
+192,BLUE,Downtown
+193,BLUE,Downtown
+194,BLUE,St. Norbert
+195,BLUE,St. Norbert
+196,BLUE,St. Norbert
+197,BLUE,St. Norbert
+198,BLUE,Unicity Shopping Centre
+199,BLUE,Unicity Shopping Centre
+200,BLUE,Unicity Shopping Centre
+201,BLUE,Unicity Shopping Centre
+202,BLUE,Unicity Shopping Centre
+203,BLUE,University of Manitoba
+204,BLUE,University of Manitoba
+205,BLUE,University of Manitoba
+206,BLUE,University of Manitoba
+207,D10,Kildonan Place
+208,D10,Kildonan Place
+209,D10,Waterford Green
+210,D10,Waterford Green
+211,D11,Beaumont Station
+212,D11,Beaumont Station
+213,D11,Downtown
+214,D11,Downtown
+215,D11,Templeton & Salter
+216,D11,Templeton & Salter
+217,D12,The Airport
+218,D12,The Forks
+219,D13,The Airport
+220,D13,The Forks
+221,D14,Redonda & Pandora
+222,D14,Redonda & Pandora
+223,D14,Redonda & Pandora
+224,D14,Wall Street
+225,D14,Wall Street
+226,D14,Wall Street
+227,D15,Downtown
+228,D15,Downtown
+229,D15,Sage Creek
+230,D15,Sage Creek
+231,D15,Unicity
+232,D15,Unicity
+233,D16,Downtown
+234,D16,Polo Park
+235,D17,Kildonan Place
+236,D17,Kildonan Place
+237,D17,RRC Polytech
+238,D17,RRC Polytech
+239,D17,Selkirk & McPhillips
+240,D18,Downtown
+241,D18,RRC Polytech
+242,D19,Downtown
+243,D19,The Zoo
+244,F5,Fort Rouge Station
+245,F5,Fort Rouge Station
+246,F5,Garden City Centre
+247,F5,Garden City Centre
+248,F6,South St. Vital
+249,F6,South St. Vital
+250,F6,South St. Vital
+251,F6,Templeton & Salter
+252,F6,Templeton & Salter
+253,F6,Templeton & Salter
+254,F6,Templeton & Salter
+255,F7,Broadway & Portage
+256,F7,Creek Bend
+257,F7,Creek Bend
+258,F8,Downtown
+259,F8,Glenway
+260,F8,Glenway
+261,F8,Glenway
+262,F8,University of Manitoba
+263,F8,University of Manitoba
+264,F9,Kildonan Place
+265,F9,Kildonan Place
+266,F9,Lakewood at Vermillion
+267,F9,University of Manitoba
+268,F9,University of Manitoba
+269,FX2,Downtown
+270,FX2,Downtown
+271,FX2,Garden City Centre
+272,FX2,Garden City Centre
+273,FX2,Garden City Centre
+274,FX2,St. Vital Centre
+275,FX2,St. Vital Centre
+276,FX3,Concert Hall
+277,FX3,Downtown
+278,FX3,Grant at Cathcart
+279,FX3,Kildonan Place Hub
+280,FX3,Redonda & Pandora
+281,FX3,Redonda & Pandora
+282,FX3,Redonda & Pandora
+283,FX3,Regent & Plessis
+284,FX3,Sturgeon & Murray Park
+285,FX3,Sturgeon & Murray Park
+286,FX3,Sturgeon & Murray Park
+287,FX4,Downtown
+288,FX4,Gateway at McLeod
+289,FX4,Polo Park Hub
+290,FX4,Polo Park Hub
+291,FX4,Polo Park Hub
+292,FX4,Polo Park Hub
+293,FX4,Raleigh & Knowles
+294,FX4,Raleigh & Knowles

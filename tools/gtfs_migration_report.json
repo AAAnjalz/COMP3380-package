@@ -1,0 +1,834 @@
+{
+  "active_in_scope_trip_templates": 11537,
+  "active_out_of_scope_route_numbers": [],
+  "active_services_by_date": {
+    "2026-11-03": [
+      "1_merged_67056"
+    ],
+    "2026-11-04": [
+      "1_merged_67056"
+    ],
+    "2026-11-05": [
+      "1_merged_67056"
+    ],
+    "2026-11-06": [
+      "1_merged_67056"
+    ],
+    "2026-11-07": [
+      "2_merged_67058"
+    ],
+    "2026-11-08": [
+      "3_merged_67057"
+    ],
+    "2026-11-09": [
+      "1_merged_67056"
+    ],
+    "2026-11-10": [
+      "1_merged_67056"
+    ],
+    "2026-11-11": [
+      "3_merged_67057"
+    ],
+    "2026-11-12": [
+      "1_merged_67056"
+    ],
+    "2026-11-13": [
+      "1_merged_67056"
+    ],
+    "2026-11-14": [
+      "2_merged_67058"
+    ],
+    "2026-11-15": [
+      "3_merged_67057"
+    ],
+    "2026-11-16": [
+      "1_merged_67056"
+    ],
+    "2026-11-17": [
+      "1_merged_67056"
+    ],
+    "2026-11-18": [
+      "1_merged_67056"
+    ],
+    "2026-11-19": [
+      "1_merged_67056"
+    ],
+    "2026-11-20": [
+      "1_merged_67056"
+    ],
+    "2026-11-21": [
+      "2_merged_67058"
+    ],
+    "2026-11-22": [
+      "3_merged_67057"
+    ]
+  },
+  "active_trip_templates_by_service": {
+    "1_merged_67056": 6407,
+    "2_merged_67058": 2821,
+    "3_merged_67057": 2309
+  },
+  "calendar_exceptions_applied": [
+    {
+      "action": "remove",
+      "date": "2026-11-11",
+      "service_id": "1_merged_67056"
+    },
+    {
+      "action": "add",
+      "date": "2026-11-11",
+      "service_id": "3_merged_67057"
+    }
+  ],
+  "feed_info": [
+    {
+      "feed_contact_email": "311@winnipeg.ca",
+      "feed_end_date": "20270410",
+      "feed_lang": "en",
+      "feed_publisher_name": "Winnipeg Transit",
+      "feed_publisher_url": "https://winnipegtransit.com",
+      "feed_start_date": "20260906"
+    }
+  ],
+  "input_sha256": {
+    "bus_stop": "ce1f580e683fe7df579f2f01cb83b805ee1045d90e6ff1ef131139f32c92ac13",
+    "date": "66dfd23bf11358f89ef5bcae5dce3aa62fa9a329881b916a74f89ae86f4b06ca",
+    "gtfs": "7764fbe27404290366ca340ffcd4b3be4fb57511968e899f522537ad32947789",
+    "pass_up": "2226cc43be8437c6e1b6ee7e8e739fe0e706b16cfcd6f44fcf636e61b509d403",
+    "performance": "67091c75fad0a74e4d219a085cbc2668064890c0d448f1d88875c6e9307e19f0",
+    "route": "87a91fc301edfb240c2ab51389702782cb7c5d8014a42cfe745f05ee760c2f0b",
+    "route_stop": "2d0533bd5c4f8c6f5ea1641e81f644ba839c8588b5281518a445f50aa6e7c6c2",
+    "stop_event": "79751727ae2a78336ede2628ad99c7c6d943d827bb936f5713d77653d2e3878a",
+    "weather": "ccd93623cbd91bfff04c744e45affa9c15c11df8511abead4d94127c98c58936"
+  },
+  "outputs": {
+    "bus_stop": {
+      "bytes": 128389,
+      "rows": 3888,
+      "sha256": "5770231e3492f0929edaaba89b1886f60e7f181694c80e2145893e38003a34df"
+    },
+    "date": {
+      "bytes": 473,
+      "rows": 20,
+      "sha256": "66dfd23bf11358f89ef5bcae5dce3aa62fa9a329881b916a74f89ae86f4b06ca"
+    },
+    "pass_up": {
+      "bytes": 18170,
+      "rows": 984,
+      "sha256": "2226cc43be8437c6e1b6ee7e8e739fe0e706b16cfcd6f44fcf636e61b509d403"
+    },
+    "performance": {
+      "bytes": 27777127,
+      "rows": 2271065,
+      "sha256": "67091c75fad0a74e4d219a085cbc2668064890c0d448f1d88875c6e9307e19f0"
+    },
+    "route": {
+      "bytes": 6848,
+      "rows": 180,
+      "sha256": "87a91fc301edfb240c2ab51389702782cb7c5d8014a42cfe745f05ee760c2f0b"
+    },
+    "route_pattern": {
+      "bytes": 7112,
+      "rows": 294,
+      "sha256": "477265120a5da95ff43bff4ea07595f4b2dfd623d8af107cbfb35ea7b18e5f2f"
+    },
+    "route_stop": {
+      "bytes": 138752,
+      "rows": 10377,
+      "sha256": "e6658a7e380ca0d6ef797772c2f2e2aa170608a792221958dc209b1f204729b7"
+    },
+    "stop_event": {
+      "bytes": 211704585,
+      "rows": 2271361,
+      "sha256": "53e5b70e01a4b1f364e6382ce1a0dd11c536080f26ba6f7191c0c70add87d87e"
+    },
+    "weather": {
+      "bytes": 28293,
+      "rows": 480,
+      "sha256": "ccd93623cbd91bfff04c744e45affa9c15c11df8511abead4d94127c98c58936"
+    }
+  },
+  "repeated_stop_visits": [
+    {
+      "pattern_id": 20,
+      "route": [
+        "28",
+        "Templeton Walmart"
+      ],
+      "stop": "30892",
+      "visits": 2
+    },
+    {
+      "pattern_id": 20,
+      "route": [
+        "28",
+        "Templeton Walmart"
+      ],
+      "stop": "30893",
+      "visits": 2
+    },
+    {
+      "pattern_id": 21,
+      "route": [
+        "28",
+        "Templeton Walmart"
+      ],
+      "stop": "30892",
+      "visits": 2
+    },
+    {
+      "pattern_id": 21,
+      "route": [
+        "28",
+        "Templeton Walmart"
+      ],
+      "stop": "30893",
+      "visits": 2
+    }
+  ],
+  "route_destination_identity": {
+    "exact_pairs": 179,
+    "gtfs_only_pairs": [],
+    "legacy_only_pairs": [
+      [
+        "211",
+        "Unknown"
+      ]
+    ],
+    "method": "exact GTFS route_short_name and trip_headsign against the legacy route key"
+  },
+  "route_stop_membership": {
+    "exact_memberships": 6919,
+    "gtfs_only_memberships": [
+      [
+        "224",
+        "Polo Park",
+        "10234"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10236"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10240"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10244"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10247"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10250"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10252"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10256"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10258"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10263"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10266"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10281"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10282"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10284"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10288"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10289"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10561"
+      ],
+      [
+        "224",
+        "Polo Park",
+        "10908"
+      ],
+      [
+        "330",
+        "Garden City Hub",
+        "40265"
+      ],
+      [
+        "330",
+        "Templeton Walmart",
+        "40265"
+      ],
+      [
+        "43",
+        "Downtown",
+        "10352"
+      ],
+      [
+        "43",
+        "Downtown",
+        "10353"
+      ],
+      [
+        "43",
+        "Downtown",
+        "10356"
+      ],
+      [
+        "43",
+        "Downtown",
+        "10357"
+      ],
+      [
+        "43",
+        "Downtown",
+        "10359"
+      ],
+      [
+        "43",
+        "Downtown",
+        "10632"
+      ],
+      [
+        "43",
+        "Downtown",
+        "10633"
+      ],
+      [
+        "43",
+        "Downtown",
+        "10635"
+      ],
+      [
+        "43",
+        "Downtown",
+        "30100"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40298"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40300"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40304"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40307"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40462"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40472"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40477"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40479"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40484"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40487"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40491"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40510"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40512"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40516"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40534"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40702"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40826"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40827"
+      ],
+      [
+        "43",
+        "Downtown",
+        "40828"
+      ],
+      [
+        "43",
+        "Downtown",
+        "41013"
+      ],
+      [
+        "43",
+        "Downtown",
+        "41074"
+      ],
+      [
+        "43",
+        "Downtown",
+        "47001"
+      ],
+      [
+        "43",
+        "Downtown",
+        "47016"
+      ],
+      [
+        "641",
+        "Commerce Loop",
+        "62015"
+      ],
+      [
+        "677",
+        "Outlet Mall",
+        "61256"
+      ],
+      [
+        "677",
+        "Outlet Mall",
+        "62015"
+      ],
+      [
+        "694",
+        "Seel Station via Wildwood",
+        "60256"
+      ],
+      [
+        "895",
+        "Jubilee Station",
+        "10025"
+      ],
+      [
+        "BLUE",
+        "St. Norbert",
+        "62042"
+      ],
+      [
+        "D11",
+        "Beaumont Station",
+        "31027"
+      ],
+      [
+        "D11",
+        "Downtown",
+        "31027"
+      ],
+      [
+        "D11",
+        "Downtown",
+        "62014"
+      ],
+      [
+        "D13",
+        "The Airport",
+        "10487"
+      ],
+      [
+        "D13",
+        "The Airport",
+        "10536"
+      ],
+      [
+        "D15",
+        "Downtown",
+        "50898"
+      ],
+      [
+        "D19",
+        "Downtown",
+        "10703"
+      ],
+      [
+        "D19",
+        "Downtown",
+        "10706"
+      ]
+    ],
+    "legacy_only_memberships": [
+      [
+        "211",
+        "Unknown",
+        "10870"
+      ],
+      [
+        "211",
+        "Unknown",
+        "10902"
+      ],
+      [
+        "211",
+        "Unknown",
+        "20432"
+      ],
+      [
+        "211",
+        "Unknown",
+        "40717"
+      ]
+    ]
+  },
+  "stop_identity": {
+    "active_stop_codes": 3888,
+    "active_stop_ids": 3888,
+    "gtfs_only_stop_codes": [
+      "10025",
+      "10487",
+      "10536",
+      "10703",
+      "10706",
+      "31027",
+      "60256",
+      "62042"
+    ],
+    "legacy_numbers_matching_stop_code": 3880,
+    "legacy_numbers_matching_stop_id": 3853,
+    "legacy_only_stop_numbers": [],
+    "stop_id_to_code_differences": [
+      [
+        "10179_merged_67006",
+        "10179"
+      ],
+      [
+        "10201_merged_67009",
+        "10201"
+      ],
+      [
+        "20152_merged_67020",
+        "20152"
+      ],
+      [
+        "20163_merged_67025",
+        "20163"
+      ],
+      [
+        "20293_merged_67011",
+        "20293"
+      ],
+      [
+        "30196_merged_67007",
+        "30196"
+      ],
+      [
+        "30198_merged_67008",
+        "30198"
+      ],
+      [
+        "30233_merged_67017",
+        "30233"
+      ],
+      [
+        "30240_merged_67023",
+        "30240"
+      ],
+      [
+        "30653_merged_67026",
+        "30653"
+      ],
+      [
+        "30730_merged_67015",
+        "30730"
+      ],
+      [
+        "40709_merged_67024",
+        "40709"
+      ],
+      [
+        "40837_merged_67016",
+        "40837"
+      ],
+      [
+        "40846_merged_67004",
+        "40846"
+      ],
+      [
+        "40863_merged_67021",
+        "40863"
+      ],
+      [
+        "50413_merged_67002",
+        "50413"
+      ],
+      [
+        "50542_merged_67028",
+        "50542"
+      ],
+      [
+        "50553_merged_67022",
+        "50553"
+      ],
+      [
+        "50557_merged_67013",
+        "50557"
+      ],
+      [
+        "50562_merged_67019",
+        "50562"
+      ],
+      [
+        "50565_merged_67018",
+        "50565"
+      ],
+      [
+        "60033_merged_67027",
+        "60033"
+      ],
+      [
+        "60066_merged_67005",
+        "60066"
+      ],
+      [
+        "60868_merged_67010",
+        "60868"
+      ],
+      [
+        "60970_merged_67014",
+        "60970"
+      ],
+      [
+        "61015_merged_67012",
+        "61015"
+      ],
+      [
+        "61238_merged_67003",
+        "61238"
+      ]
+    ]
+  },
+  "total_csv_bytes": 239809749,
+  "trip_templates_by_service_before_filter": {
+    "1_merged_67056": 6407,
+    "1_merged_67059": 6435,
+    "2_merged_67058": 2821,
+    "2_merged_67061": 2821,
+    "3_merged_67057": 2309,
+    "3_merged_67060": 2309
+  },
+  "validation": {
+    "events_by_date_and_gtfs_membership": {
+      "2026-11-03": {
+        "not_scheduled_in_window": 2,
+        "scheduled_on_event_date": 152922
+      },
+      "2026-11-04": {
+        "not_scheduled_in_window": 4,
+        "scheduled_on_event_date": 152161
+      },
+      "2026-11-05": {
+        "not_scheduled_in_window": 2,
+        "scheduled_on_event_date": 158218
+      },
+      "2026-11-06": {
+        "not_scheduled_in_window": 2,
+        "scheduled_on_event_date": 158539
+      },
+      "2026-11-07": {
+        "scheduled_on_event_date": 38782
+      },
+      "2026-11-08": {
+        "scheduled_on_event_date": 29832
+      },
+      "2026-11-09": {
+        "not_scheduled_in_window": 2,
+        "scheduled_on_event_date": 157729
+      },
+      "2026-11-10": {
+        "not_scheduled_in_window": 1,
+        "scheduled_on_event_date": 154536
+      },
+      "2026-11-11": {
+        "scheduled_on_event_date": 31604
+      },
+      "2026-11-12": {
+        "not_scheduled_in_window": 4,
+        "scheduled_on_event_date": 161820
+      },
+      "2026-11-13": {
+        "not_scheduled_in_window": 3,
+        "scheduled_on_event_date": 161871
+      },
+      "2026-11-14": {
+        "scheduled_on_event_date": 37709
+      },
+      "2026-11-15": {
+        "scheduled_on_event_date": 27942
+      },
+      "2026-11-16": {
+        "not_scheduled_in_window": 3,
+        "scheduled_on_event_date": 156908
+      },
+      "2026-11-17": {
+        "scheduled_on_event_date": 157712
+      },
+      "2026-11-18": {
+        "not_scheduled_in_window": 4,
+        "scheduled_on_event_date": 155855
+      },
+      "2026-11-19": {
+        "not_scheduled_in_window": 1,
+        "scheduled_on_event_date": 153091
+      },
+      "2026-11-20": {
+        "not_scheduled_in_window": 3,
+        "scheduled_on_event_date": 156786
+      },
+      "2026-11-21": {
+        "scheduled_on_event_date": 36812
+      },
+      "2026-11-22": {
+        "scheduled_on_event_date": 30501
+      }
+    },
+    "events_by_gtfs_membership": {
+      "not_scheduled_in_window": 31,
+      "scheduled_on_event_date": 2271330
+    },
+    "nonmatches": [
+      {
+        "events": {
+          "not_scheduled_in_window": 7
+        },
+        "pass_ups": {
+          "not_scheduled_in_window": 1
+        },
+        "route_stop": [
+          "211",
+          "Unknown",
+          "10870"
+        ]
+      },
+      {
+        "events": {
+          "not_scheduled_in_window": 6
+        },
+        "pass_ups": {},
+        "route_stop": [
+          "211",
+          "Unknown",
+          "10902"
+        ]
+      },
+      {
+        "events": {
+          "not_scheduled_in_window": 10
+        },
+        "pass_ups": {},
+        "route_stop": [
+          "211",
+          "Unknown",
+          "20432"
+        ]
+      },
+      {
+        "events": {
+          "not_scheduled_in_window": 8
+        },
+        "pass_ups": {},
+        "route_stop": [
+          "211",
+          "Unknown",
+          "40717"
+        ]
+      }
+    ],
+    "pass_up_only": 296,
+    "pass_up_subclass_by_gtfs_membership": {
+      "not_scheduled_in_window": 1,
+      "scheduled_on_event_date": 983
+    },
+    "performance_and_pass_up": 688,
+    "performance_only": 2270377,
+    "pk_unique_fk_zero_orphans": true,
+    "total_subclass_coverage": true
+  },
+  "window_inclusive": [
+    "2026-11-03",
+    "2026-11-22"
+  ]
+}

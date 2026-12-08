@@ -1,43 +1,57 @@
-IF OBJECT_ID('pulokhma.Route', 'U') IS NULL
-CREATE TABLE Route (
+-- Run in a fresh target database with the pulokhma schema already provisioned.
+-- This script installs the new schema; it is not an in-place migration.
+SET XACT_ABORT ON;
+
+IF SCHEMA_ID(N'pulokhma') IS NULL
+    THROW 50000, 'Create the pulokhma schema in the target database first.', 1;
+
+IF EXISTS (
+    SELECT 1 FROM sys.objects
+    WHERE schema_id = SCHEMA_ID(N'pulokhma')
+      AND name IN (N'Route', N'Bus_Stop', N'Date', N'Route_Pattern', N'Route_Stop',
+                   N'Weather', N'Stop_Event', N'Performance_Event', N'Pass_Up_Event')
+)
+    THROW 50001, 'Transit objects already exist. Use a fresh target; no changes were made.', 1;
+
+BEGIN TRANSACTION;
+
+CREATE TABLE pulokhma.Route (
     route_number        VARCHAR(10) NOT NULL,
     route_destination   VARCHAR(100) NOT NULL,
     route_name          VARCHAR(100) NOT NULL,
     PRIMARY KEY (route_number, route_destination)
 );
-GO
 
-IF OBJECT_ID('pulokhma.Bus_Stop', 'U') IS NULL
-CREATE TABLE Bus_Stop (
+CREATE TABLE pulokhma.Bus_Stop (
     stop_number INT         NOT NULL PRIMARY KEY,
     location    VARCHAR(60) NOT NULL
 );
-GO
 
-IF OBJECT_ID('pulokhma.Date', 'U') IS NULL
-CREATE TABLE [Date] (
+CREATE TABLE pulokhma.[Date] (
     [date]      DATE        NOT NULL PRIMARY KEY,
     day_of_week VARCHAR(10) NOT NULL,
     is_holiday  BIT         NOT NULL
 );
-GO
 
-IF OBJECT_ID('pulokhma.Route_Stop', 'U') IS NULL
-CREATE TABLE Route_Stop (
+CREATE TABLE pulokhma.Route_Pattern (
+    pattern_id          INT             NOT NULL PRIMARY KEY,
     route_number        VARCHAR(10)     NOT NULL,
     route_destination   VARCHAR(100)    NOT NULL,
+    FOREIGN KEY (route_number, route_destination) REFERENCES pulokhma.Route(route_number, route_destination)
+);
+
+CREATE TABLE pulokhma.Route_Stop (
+    pattern_id          INT             NOT NULL,
     sequence_number     INT             NOT NULL,
     stop_number         INT             NOT NULL,
-    PRIMARY KEY (route_number, route_destination, sequence_number),
-    FOREIGN KEY (route_number, route_destination) REFERENCES Route(route_number, route_destination),
-    FOREIGN KEY (stop_number) REFERENCES Bus_Stop(stop_number)
+    PRIMARY KEY (pattern_id, sequence_number),
+    FOREIGN KEY (pattern_id) REFERENCES pulokhma.Route_Pattern(pattern_id),
+    FOREIGN KEY (stop_number) REFERENCES pulokhma.Bus_Stop(stop_number)
 );
-GO
 
-IF OBJECT_ID('pulokhma.Weather', 'U') IS NULL
-CREATE TABLE Weather (
+CREATE TABLE pulokhma.Weather (
     observation_time    DATETIME2(0)    NOT NULL PRIMARY KEY,
-    [date]              DATE            NOT NULL REFERENCES [Date]([date]),
+    [date]              DATE            NOT NULL REFERENCES pulokhma.[Date]([date]),
     temperature         DECIMAL(4,1) NULL,
     dew_point           DECIMAL(4,1) NULL,
     wind_chill          DECIMAL(4,1) NULL,
@@ -46,32 +60,29 @@ CREATE TABLE Weather (
     visibility          DECIMAL(4,1) NULL,
     weather_type        VARCHAR(60)  NULL
 );
-GO
 
-IF OBJECT_ID('pulokhma.Stop_Event', 'U') IS NULL
-CREATE TABLE Stop_Event (
+CREATE TABLE pulokhma.Stop_Event (
     event_id            BIGINT          NOT NULL PRIMARY KEY,
     schedule_time       DATETIME2(0)    NOT NULL,
     schedule_type       VARCHAR(10)     NOT NULL CHECK (schedule_type IN ('Weekday', 'Saturday', 'Sunday')),
     route_number        VARCHAR(10)     NOT NULL,
     route_destination   VARCHAR(100)    NOT NULL,
-    sequence_number     INT             NOT NULL,
-    [date]              DATE            NOT NULL REFERENCES [Date]([date]),
-    observation_time    DATETIME2(0)    NOT NULL REFERENCES Weather(observation_time),
-    FOREIGN KEY (route_number, route_destination, sequence_number) REFERENCES Route_Stop(route_number, route_destination, sequence_number)
+    stop_number         INT             NOT NULL,
+    [date]              DATE            NOT NULL REFERENCES pulokhma.[Date]([date]),
+    observation_time    DATETIME2(0)    NOT NULL REFERENCES pulokhma.Weather(observation_time),
+    FOREIGN KEY (route_number, route_destination) REFERENCES pulokhma.Route(route_number, route_destination),
+    FOREIGN KEY (stop_number) REFERENCES pulokhma.Bus_Stop(stop_number)
 );
-GO
 
-IF OBJECT_ID('pulokhma.Performance_Event', 'U') IS NULL
-CREATE TABLE Performance_Event (
-    event_id  BIGINT NOT NULL PRIMARY KEY REFERENCES Stop_Event(event_id),
+CREATE TABLE pulokhma.Performance_Event (
+    event_id  BIGINT NOT NULL PRIMARY KEY REFERENCES pulokhma.Stop_Event(event_id),
     deviation INT    NOT NULL
 );
-GO
 
-IF OBJECT_ID('pulokhma.Pass_Up_Event', 'U') IS NULL
-CREATE TABLE Pass_Up_Event (
-    event_id  BIGINT NOT NULL PRIMARY KEY REFERENCES Stop_Event(event_id),
+CREATE TABLE pulokhma.Pass_Up_Event (
+    event_id  BIGINT NOT NULL PRIMARY KEY REFERENCES pulokhma.Stop_Event(event_id),
     pass_up_type    VARCHAR(100) NOT NULL CHECK (pass_up_type IN ('Bus Full', 'Wheelchair Accommodation'))
 );
+
+COMMIT TRANSACTION;
 GO

@@ -25,12 +25,12 @@ public class Main {
             System.out.println("5. Do pass-ups rise in certain weather?");
             System.out.println("6. Which stops see the most pass-ups?");
             System.out.println("7. Which routes are worse than the system average?");
-            System.out.println("8. Stops of a route in order");
+            System.out.println("8. Stops of a route pattern in order");
             System.out.println("9. Late departures that also recorded a pass-up");
             System.out.println("10. Daily dashboard of weather, delay and pass-ups");
             System.out.println("11. Which routes have the most wheelchair-accommodation pass-ups?");
             System.out.println("12. What were the weather conditions on a chosen day?");
-            System.out.println("13. Which stops on a route have the greatest average delay?");
+            System.out.println("13. Which stops for a route and destination have the greatest average delay?");
             System.out.println("0. Exit");
             System.out.println();
             System.out.print("Enter your choice: \n");
@@ -553,13 +553,10 @@ private static void query6(Connection conn, Scanner scanner)
             + "COUNT(*) AS pass_ups "
             + "FROM pulokhma.Stop_Event e "
             + "JOIN pulokhma.Pass_Up_Event p ON e.event_id = p.event_id "
-            + "JOIN pulokhma.Route_Stop rs ON rs.route_number = e.route_number "
-            + "AND rs.route_destination = e.route_destination "
-            + "AND rs.sequence_number = e.sequence_number "
-            + "JOIN pulokhma.Bus_Stop b ON b.stop_number = rs.stop_number "
+            + "JOIN pulokhma.Bus_Stop b ON b.stop_number = e.stop_number "
             + "WHERE (? IS NULL OR p.pass_up_type = ?) "
             + "GROUP BY b.stop_number, b.location "
-            + "ORDER BY pass_ups DESC";
+            + "ORDER BY pass_ups DESC, b.stop_number";
 
     PreparedStatement stmt = conn.prepareStatement(sql);
 
@@ -712,6 +709,11 @@ private static void query8(Connection conn, Scanner scanner)
     routes.close();
     routeStmt.close();
 
+    if (availableRoutes.isEmpty()) {
+        System.out.println("No routes found.");
+        return;
+    }
+
     // Validate route number
     String routeNumber = "";
     boolean validInput = false;
@@ -780,36 +782,65 @@ private static void query8(Connection conn, Scanner scanner)
 
     String destination = destinations.get(choice - 1);
 
+    String patternsSql = "SELECT pattern_id FROM pulokhma.Route_Pattern "
+            + "WHERE route_number = ? AND route_destination = ? ORDER BY pattern_id";
+    ArrayList<Integer> patternIds = new ArrayList<>();
+
+    try (PreparedStatement stmt = conn.prepareStatement(patternsSql)) {
+        stmt.setString(1, routeNumber);
+        stmt.setString(2, destination);
+        try (ResultSet patterns = stmt.executeQuery()) {
+            while (patterns.next()) {
+                patternIds.add(patterns.getInt("pattern_id"));
+            }
+        }
+    }
+
+    if (patternIds.isEmpty()) {
+        System.out.println("No patterns found for this route and destination.");
+        return;
+    }
+
+    System.out.println("Available pattern IDs: " + patternIds);
+    int patternId;
+    while (true) {
+        System.out.print("Enter pattern ID: ");
+        try {
+            patternId = scanner.nextInt();
+            if (patternIds.contains(patternId)) {
+                break;
+            }
+            System.out.println("Invalid pattern ID. Choose one of the listed IDs.");
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input. Enter an integer.");
+            scanner.nextLine();
+        }
+    }
+
     String sql = "SELECT rs.sequence_number, b.stop_number, b.location "
             + "FROM pulokhma.Route_Stop rs "
             + "JOIN pulokhma.Bus_Stop b ON b.stop_number = rs.stop_number "
-            + "WHERE rs.route_number = ? AND rs.route_destination = ? "
+            + "WHERE rs.pattern_id = ? "
             + "ORDER BY rs.sequence_number";
 
-    PreparedStatement stmt = conn.prepareStatement(sql);
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setInt(1, patternId);
+        try (ResultSet rs = stmt.executeQuery()) {
+            System.out.printf("%nRoute %s | %s | Pattern %d%n", routeNumber, destination, patternId);
+            if (!rs.next()) {
+                System.out.println("No stops found for this pattern.");
+                return;
+            }
 
-    stmt.setString(1, routeNumber);
-    stmt.setString(2, destination);
-
-    ResultSet rs = stmt.executeQuery();
-
-    boolean found = false;
-
-    while (rs.next()) {
-        found = true;
-
-        System.out.printf("%d | Stop %s | %s%n",
-                rs.getInt("sequence_number"),
-                rs.getString("stop_number"),
-                rs.getString("location"));
+            System.out.println("Sequence | Stop | Location");
+            do {
+                System.out.printf("%d | Stop %s | %s%n",
+                        rs.getInt("sequence_number"),
+                        rs.getString("stop_number"),
+                        rs.getString("location"));
+            } while (rs.next());
+        }
     }
-
-    if (!found) {
-        System.out.println("No stops found.");
-    }
-
-    rs.close();
-    stmt.close();
 }
 
 //problematic
@@ -1101,20 +1132,15 @@ private static void query13(Connection conn, Scanner scanner)
     String destination = destinations.get(choice - 1);
 
     // Execute the main query
-    String sql = "SELECT rs.sequence_number, b.stop_number, "
-            + "b.location, COUNT(*) AS departures, "
+    String sql = "SELECT b.stop_number, b.location, COUNT(*) AS departures, "
             + "AVG(CAST(p.deviation AS FLOAT)) AS avg_deviation_sec "
             + "FROM pulokhma.Stop_Event e "
             + "JOIN pulokhma.Performance_Event p ON p.event_id = e.event_id "
-            + "JOIN pulokhma.Route_Stop rs "
-            + "ON rs.route_number = e.route_number "
-            + "AND rs.route_destination = e.route_destination "
-            + "AND rs.sequence_number = e.sequence_number "
-            + "JOIN pulokhma.Bus_Stop b ON b.stop_number = rs.stop_number "
+            + "JOIN pulokhma.Bus_Stop b ON b.stop_number = e.stop_number "
             + "WHERE e.route_number = ? "
             + "AND e.route_destination = ? "
-            + "GROUP BY rs.sequence_number, b.stop_number, b.location "
-            + "ORDER BY avg_deviation_sec DESC";
+            + "GROUP BY b.stop_number, b.location "
+            + "ORDER BY avg_deviation_sec DESC, b.stop_number";
 
     PreparedStatement stmt = conn.prepareStatement(sql);
 
@@ -1129,8 +1155,7 @@ private static void query13(Connection conn, Scanner scanner)
         found = true;
 
         System.out.printf(
-                "Sequence %d | Stop %s | %s | %d departures | Avg delay: %.2f sec%n",
-                rs.getInt("sequence_number"),
+                "Stop %s | %s | %d departures | Avg delay: %.2f sec%n",
                 rs.getString("stop_number"),
                 rs.getString("location"),
                 rs.getInt("departures"),
