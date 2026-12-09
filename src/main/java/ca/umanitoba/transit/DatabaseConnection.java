@@ -21,6 +21,29 @@ public class DatabaseConnection {
     public static Connection getConnection()
             throws SQLException, IOException {
 
+        String url = System.getenv("TRANSIT_JDBC_URL");
+        String db = System.getenv("TRANSIT_DB_NAME");
+        String user = System.getenv("TRANSIT_DB_USER");
+        String pass = System.getenv("TRANSIT_DB_PASSWORD");
+        if (url != null || db != null || user != null || pass != null) {
+            if (url == null || url.isBlank() || db == null || db.isBlank()
+                    || user == null || user.isBlank() || pass == null || pass.isBlank()) {
+                throw new IllegalStateException(
+                        "Set all four TRANSIT_JDBC_URL, TRANSIT_DB_NAME, TRANSIT_DB_USER, "
+                        + "and TRANSIT_DB_PASSWORD environment variables, or unset all four to use auth.cfg.");
+            }
+            Properties target = new Properties();
+            target.setProperty("databaseName", db);
+            target.setProperty("user", user);
+            target.setProperty("password", pass);
+            Connection conn = DriverManager.getConnection(url, target);
+            if (!db.equals(conn.getCatalog())) {
+                conn.close();
+                throw new SQLException("Connected database does not match TRANSIT_DB_NAME.");
+            }
+            return conn;
+        }
+
         Properties properties = new Properties();
 
         try (FileInputStream input =

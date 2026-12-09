@@ -49,54 +49,58 @@ public class Main {
             }
 
 
-            switch (choice) {
-                case 1:
-                    query1(conn, scanner);
-                    break;
-                case 2:
-                    query2(conn, scanner);
-                    break;
-                case 3:
-                    query3(conn, scanner);
-                    break;
-                case 4:
-                    query4(conn, scanner);
-                    break;
-                case 5:
-                    query5(conn, scanner);
-                    break;
-                case 6:
-                    query6(conn, scanner);
-                    break;
-                case 7:
-                    query7(conn);
-                    break;
-                case 8:
-                    query8(conn, scanner);
-                    break;
-                case 9:
-                    query9(conn, scanner);
-                    break;
-                case 10:
-                    query10(conn, scanner);
-                    break;
-                case 11:
-                    query11(conn);
-                    break;
-                case 12:
-                    query12(conn, scanner);
-                    break;
-                case 13:
-                    query13(conn, scanner);
-                    break;
+            try {
+                switch (choice) {
+                    case 1:
+                        query1(conn, scanner);
+                        break;
+                    case 2:
+                        query2(conn, scanner);
+                        break;
+                    case 3:
+                        query3(conn, scanner);
+                        break;
+                    case 4:
+                        query4(conn, scanner);
+                        break;
+                    case 5:
+                        query5(conn, scanner);
+                        break;
+                    case 6:
+                        query6(conn, scanner);
+                        break;
+                    case 7:
+                        query7(conn);
+                        break;
+                    case 8:
+                        query8(conn, scanner);
+                        break;
+                    case 9:
+                        query9(conn, scanner);
+                        break;
+                    case 10:
+                        query10(conn, scanner);
+                        break;
+                    case 11:
+                        query11(conn);
+                        break;
+                    case 12:
+                        query12(conn, scanner);
+                        break;
+                    case 13:
+                        query13(conn, scanner);
+                        break;
 
-                case 0:
-                    conn.close();
-                    scanner.close();
-                    return;
+                    case 0:
+                        conn.close();
+                        scanner.close();
+                        return;
 
-                default:
-                    System.out.println("Invalid choice.");
+                    default:
+                        System.out.println("Invalid choice.");
+                }
+            } catch (SQLException e) {
+                System.out.println("Database error while executing query " + choice + ": " + e.getMessage());
             }
         }
     }
@@ -558,37 +562,34 @@ private static void query6(Connection conn, Scanner scanner)
             + "GROUP BY b.stop_number, b.location "
             + "ORDER BY pass_ups DESC, b.stop_number";
 
-    PreparedStatement stmt = conn.prepareStatement(sql);
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setInt(1, topN);
 
-    stmt.setInt(1, topN);
+        if (passUpType.isEmpty()) {
+            stmt.setNull(2, Types.VARCHAR);
+            stmt.setNull(3, Types.VARCHAR);
+        } else {
+            stmt.setString(2, passUpType);
+            stmt.setString(3, passUpType);
+        }
 
-    if (passUpType.isEmpty()) {
-        stmt.setString(2, null);
-        stmt.setString(3, null);
-    } else {
-        stmt.setString(2, passUpType);
-        stmt.setString(3, passUpType);
+        try (ResultSet rs = stmt.executeQuery()) {
+            boolean found = false;
+
+            while (rs.next()) {
+                found = true;
+
+                System.out.printf("Stop %s | %s | %d pass-ups%n",
+                        rs.getString("stop_number"),
+                        rs.getString("location"),
+                        rs.getInt("pass_ups"));
+            }
+
+            if (!found) {
+                System.out.println("No matching pass-up records found.");
+            }
+        }
     }
-
-    ResultSet rs = stmt.executeQuery();
-
-    boolean found = false;
-
-    while (rs.next()) {
-        found = true;
-
-        System.out.printf("Stop %s | %s | %d pass-ups%n",
-                rs.getString("stop_number"),
-                rs.getString("location"),
-                rs.getInt("pass_ups"));
-    }
-
-    if (!found) {
-        System.out.println("No matching pass-up records found.");
-    }
-
-    rs.close();
-    stmt.close();
 }
 private static void query7(Connection conn)
         throws SQLException {
@@ -1142,31 +1143,28 @@ private static void query13(Connection conn, Scanner scanner)
             + "GROUP BY b.stop_number, b.location "
             + "ORDER BY avg_deviation_sec DESC, b.stop_number";
 
-    PreparedStatement stmt = conn.prepareStatement(sql);
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setString(1, routeNumber);
+        stmt.setString(2, destination);
 
-    stmt.setString(1, routeNumber);
-    stmt.setString(2, destination);
+        try (ResultSet rs = stmt.executeQuery()) {
+            boolean found = false;
 
-    ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                found = true;
 
-    boolean found = false;
+                System.out.printf(
+                        "Stop %s | %s | %d departures | Avg delay: %.2f sec%n",
+                        rs.getString("stop_number"),
+                        rs.getString("location"),
+                        rs.getInt("departures"),
+                        rs.getDouble("avg_deviation_sec"));
+            }
 
-    while (rs.next()) {
-        found = true;
-
-        System.out.printf(
-                "Stop %s | %s | %d departures | Avg delay: %.2f sec%n",
-                rs.getString("stop_number"),
-                rs.getString("location"),
-                rs.getInt("departures"),
-                rs.getDouble("avg_deviation_sec"));
+            if (!found) {
+                System.out.println("No performance records found for this route and destination.");
+            }
+        }
     }
-
-    if (!found) {
-        System.out.println("No performance records found for this route and destination.");
-    }
-
-    rs.close();
-    stmt.close();
 }
 }

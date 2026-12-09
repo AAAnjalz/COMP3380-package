@@ -689,13 +689,6 @@ public class CsvImporter {
 
             if (existingCount > 0) {
 
-                
-                if (existingCount != maxId) {
-                    throw new IllegalStateException(
-                            "Performance_Event contains gaps. "
-                            + "Cannot safely resume.");
-                }
-
                 lastImportedId = maxId;
 
                 System.out.println(

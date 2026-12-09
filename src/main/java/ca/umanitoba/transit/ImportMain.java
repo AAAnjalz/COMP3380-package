@@ -6,20 +6,21 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Properties;
 
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.DuplicateHeaderMode;
 
-/** Loading entry point, separate from the interactive query application. */
+/** Table reset and CSV loading entry point, separate from the interactive query application. */
 public final class ImportMain {
+    private static final String SCHEMA = "pulokhma";
+    private static final Path SCHEMA_FILE = Path.of("schema.sql");
+
     private static final CSVFormat HEADER_FORMAT = CSVFormat.DEFAULT.builder()
             .setHeader()
             .setSkipHeaderRecord(true)
@@ -29,38 +30,42 @@ public final class ImportMain {
     // Parents must be loaded before their foreign-key dependents.
     private static final List<Input> INPUTS = List.of(
             new Input("Route", "route.csv", "route_number, route_destination, route_name",
-                    CsvImporter::importRoutes),
+                    false, CsvImporter::importRoutes),
             new Input("Bus_Stop", "bus_stop.csv", "stop_number, location",
-                    CsvImporter::importBusStops),
+                    false, CsvImporter::importBusStops),
             new Input("[Date]", "date.csv", "[date], day_of_week, is_holiday",
-                    CsvImporter::importDates),
+                    false, CsvImporter::importDates),
             new Input("Route_Pattern", "route_pattern.csv", "pattern_id, route_number, route_destination",
-                    CsvImporter::importRoutePatterns),
+                    false, CsvImporter::importRoutePatterns),
             new Input("Route_Stop", "route_stop.csv", "pattern_id, sequence_number, stop_number",
-                    CsvImporter::importRouteStops),
+                    false, CsvImporter::importRouteStops),
             new Input("Weather", "weather.csv",
                     "observation_time, [date], temperature, dew_point, wind_chill, precip_amount, "
-                            + "wind_speed, visibility, weather_type", CsvImporter::importWeather),
+                            + "wind_speed, visibility, weather_type", false, CsvImporter::importWeather),
             new Input("Stop_Event", "stop_event.csv",
                     "event_id, schedule_time, schedule_type, route_number, route_destination, stop_number, "
-                            + "[date], observation_time", CsvImporter::importStopEvents),
+                            + "[date], observation_time", true, CsvImporter::importStopEvents),
             new Input("Performance_Event", "performance.csv", "event_id, deviation",
-                    CsvImporter::importPerformanceEvents),
+                    true, CsvImporter::importPerformanceEvents),
             new Input("Pass_Up_Event", "pass_up.csv", "event_id, pass_up_type",
-                    CsvImporter::importPassUpEvents));
+                    false, CsvImporter::importPassUpEvents));
 
     private ImportMain() {}
 
     public static void main(String[] args) throws IOException, SQLException {
         if (args.length == 1 && args[0].equals("--help")) {
-            System.out.println("Usage: ImportMain --validate <csv-directory> | --load <csv-directory>");
-            System.out.println("--validate only checks the nine CSV headers; no database connection.");
-            System.out.println("--load requires an empty v2 schema and TRANSIT_JDBC_URL, TRANSIT_DB_NAME, "
-                    + "TRANSIT_DB_USER, TRANSIT_DB_PASSWORD.");
+            printUsage();
+            return;
+        }
+        if (args.length == 1 && args[0].equals("--reset")) {
+            try (Connection connection = DatabaseConnection.getConnection()) {
+                resetSchema(connection);
+            }
             return;
         }
         if (args.length != 2 || !(args[0].equals("--validate") || args[0].equals("--load"))) {
-            throw new IllegalArgumentException("Usage: ImportMain --validate <csv-directory> | --load <csv-directory>");
+            throw new IllegalArgumentException(
+                    "Usage: ImportMain --reset | --validate <csv-directory> | --load <csv-directory>");
         }
 
         Path directory = Path.of(args[1]);
@@ -72,38 +77,58 @@ public final class ImportMain {
             return;
         }
 
-        String url = requireEnvironment("TRANSIT_JDBC_URL");
-        String database = requireEnvironment("TRANSIT_DB_NAME");
-        Properties properties = new Properties();
-        properties.setProperty("databaseName", database);
-        properties.setProperty("user", requireEnvironment("TRANSIT_DB_USER"));
-        properties.setProperty("password", requireEnvironment("TRANSIT_DB_PASSWORD"));
-        try (Connection connection = DriverManager.getConnection(url, properties)) {
-            if (!database.equals(connection.getCatalog())) {
-                throw new IllegalStateException("Connected database does not match TRANSIT_DB_NAME. No rows loaded.");
-            }
+        try (Connection connection = DatabaseConnection.getConnection()) {
             try (Statement statement = connection.createStatement()) {
                 for (Input input : INPUTS) {
-                    input.requireEmptyTable(statement);
+                    input.verifyColumnsExist(statement);
                 }
             }
-            try {
-                for (Input input : INPUTS) {
-                    input.loader.load(connection, directory.resolve(input.file));
-                }
-            } catch (IOException | SQLException | RuntimeException exception) {
-                System.err.println("Some rows may already be committed. Use a fresh target for a full --load retry.");
-                throw exception;
+
+            if (getRowCount(connection, "Pass_Up_Event") > 0) {
+                throw new IllegalStateException(
+                        "Tables are already populated. Run --reset first to drop and recreate all tables.");
             }
+
+            for (Input input : INPUTS) {
+                if (!input.resumable && getRowCount(connection, input.table) > 0) {
+                    System.out.println(input.table + " already loaded; skipping.");
+                    continue;
+                }
+                input.loader.load(connection, directory.resolve(input.file));
+            }
+            System.out.println("All nine tables populated successfully.");
         }
     }
 
-    private static String requireEnvironment(String name) {
-        String value = System.getenv(name);
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Set " + name + " before loading.");
+    private static void printUsage() {
+        System.out.println("Usage: ImportMain --reset | --validate <csv-directory> | --load <csv-directory>");
+        System.out.println("--reset    drops all existing pulokhma transit tables and creates the fresh 9-table schema.");
+        System.out.println("--load     loads all nine CSVs from <csv-directory> (resumes if interrupted).");
+        System.out.println("--validate checks the nine CSV headers offline; no database connection.");
+    }
+
+    private static void resetSchema(Connection connection) throws IOException, SQLException {
+        if (!Files.isRegularFile(SCHEMA_FILE)) {
+            throw new IllegalStateException("Cannot find " + SCHEMA_FILE.toAbsolutePath());
         }
-        return value;
+        String script = Files.readString(SCHEMA_FILE, StandardCharsets.UTF_8);
+        String[] batches = script.split("(?im)^\\s*GO\\s*$");
+        try (Statement statement = connection.createStatement()) {
+            for (String batch : batches) {
+                if (!batch.isBlank()) {
+                    statement.execute(batch);
+                }
+            }
+        }
+        System.out.println("Dropped old transit tables and created the fresh 9-table schema in " + SCHEMA + ".");
+    }
+
+    private static long getRowCount(Connection connection, String table) throws SQLException {
+        try (Statement statement = connection.createStatement();
+             ResultSet rs = statement.executeQuery("SELECT COUNT_BIG(*) FROM " + SCHEMA + "." + table)) {
+            rs.next();
+            return rs.getLong(1);
+        }
     }
 
     @FunctionalInterface
@@ -115,12 +140,14 @@ public final class ImportMain {
         private final String table;
         private final String file;
         private final String columns;
+        private final boolean resumable;
         private final Loader loader;
 
-        private Input(String table, String file, String columns, Loader loader) {
+        private Input(String table, String file, String columns, boolean resumable, Loader loader) {
             this.table = table;
             this.file = file;
             this.columns = columns;
+            this.resumable = resumable;
             this.loader = loader;
         }
 
@@ -136,17 +163,13 @@ public final class ImportMain {
             }
         }
 
-        private void requireEmptyTable(Statement statement) throws SQLException {
-            // Resolve every required column, not just the table name, to reject the old schema.
-            try (ResultSet rows = statement.executeQuery(
-                    "SELECT TOP (1) " + columns + " FROM pulokhma." + table)) {
-                if (rows.next()) {
-                    throw new IllegalStateException("pulokhma." + table
-                            + " is not empty. Load into a fresh target; no rows loaded.");
-                }
+        private void verifyColumnsExist(Statement statement) throws SQLException {
+            try (ResultSet ignored = statement.executeQuery(
+                    "SELECT TOP (0) " + columns + " FROM " + SCHEMA + "." + table)) {
+                // Column resolution succeeded.
             } catch (SQLException exception) {
-                throw new SQLException("Could not check pulokhma." + table
-                        + ". Verify that the fresh target was initialized with the new schema.sql. No rows loaded.",
+                throw new SQLException("Schema mismatch on " + SCHEMA + "." + table
+                        + ". Run ImportMain --reset (or schema.sql) first to drop old tables and create the new schema.",
                         exception);
             }
         }
