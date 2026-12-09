@@ -6,20 +6,40 @@ A Java command-line application for analyzing Winnipeg Transit data using Micros
 
 ## Requirements
 
-- Maven
-- Access to Uranium SQL Server
-- University VPN if off campus
+- Java 11+ (Maven is bundled in `./apache-maven-3.9.16`)
+- Access to Uranium SQL Server (`auth.cfg`)
 
-## How to Run
+## Getting Started
 
-1. Open the terminal in the project directory containing `pom.xml`.
+```bash
+git clone https://github.com/AAAnjalz/COMP3380-package.git
+cd COMP3380-package
+```
 
-2. Compile and run the program:
+Run all commands from this folder.
+
+## Load the Database
+
+Skip this if the tables are already loaded.
+
+1. Drop any existing tables and create the schema:
 
    ```bash
-   ./apache-maven-3.9.16/bin/mvn compile exec:java -Dexec.mainClass=ca.umanitoba.transit.Main
+   ./apache-maven-3.9.16/bin/mvn -q compile exec:java -Dexec.mainClass=ca.umanitoba.transit.ImportMain "-Dexec.args=--reset"
    ```
 
-4. Select a query from 1–13 and follow the instructions.
+2. Load all data from `data/` (takes a while, re-run to resume if interrupted):
 
-5. Enter `0` to exit the program.
+   ```bash
+   ./apache-maven-3.9.16/bin/mvn -q compile exec:java -Dexec.mainClass=ca.umanitoba.transit.ImportMain "-Dexec.args=--load data"
+   ```
+
+> `data/stop_event.csv` is stored with Git LFS, so loading needs `git lfs` installed before cloning. Running the queries does not.
+
+## Run the Program
+
+```bash
+./apache-maven-3.9.16/bin/mvn -q compile exec:java -Dexec.mainClass=ca.umanitoba.transit.Main
+```
+
+Select a query from 1–13 and follow the prompts. Enter `0` to exit.
